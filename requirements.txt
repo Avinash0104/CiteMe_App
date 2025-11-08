@@ -1,0 +1,14 @@
+# Python dependencies for backend and NLP modules
+# This file lists all required Python packages for the project
+
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+spacy>=3.7.0
+transformers>=4.35.0
+torch>=2.1.0
+requests>=2.31.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
