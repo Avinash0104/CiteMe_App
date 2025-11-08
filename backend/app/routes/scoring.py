@@ -34,3 +34,4 @@ async def score_credibility(input_data: ScoringInput):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+

@@ -89,3 +89,4 @@ def calculate_credibility_score(claim: str, sources: List[Dict]) -> Dict:
         "explanation": explanation
     }
 
+

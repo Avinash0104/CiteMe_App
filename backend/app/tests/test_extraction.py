@@ -18,3 +18,4 @@ def test_extract_claims():
     # TODO: Add proper assertions once ClaimBERT is integrated
     assert isinstance(claims, list)
 
+
