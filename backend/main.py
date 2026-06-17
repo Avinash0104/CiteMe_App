@@ -60,14 +60,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.on_event("startup")
 async def startup_event():
+    """Warms up NLP models on application startup to reduce first-request latency"""
     print("System warming up: Loading NLP models into memory...")
     await asyncio.to_thread(analyze_text, "System warmup sequence.")
     print("System ready! Models loaded.")
 
 @app.get("/")
 def root():
+    """Confirms the server is running and returns the current version"""
     return {
         "status": "CiteMe is running!",
         "version": "1.0.0",
@@ -75,6 +78,7 @@ def root():
 
 @app.post("/crawler",response_model=ScrapeResponse)
 async def crawler_endpoint(request: ScrapeRequest):
+    """Scrapes the given URL and returns structured content (title, body, author, date)."""
     result = await asyncio.to_thread(scrape_url_sync, request.url)
     return ScrapeResponse(
         url=result.url,
@@ -86,9 +90,11 @@ async def crawler_endpoint(request: ScrapeRequest):
         success=True
     )
 
-@app.post("/retrieve-references", response_model=RetrievalResponse)
 async def handle_retrieval(message: RetrievalRequest):
-    # 1. Use powerful tools developed by the NLP team for professional sentence segmentation and declaration checks.
+    """Segments input text, identifies claims, retrieves evidence for each claim"""
+    """Returns verdicts with scores and references."""
+
+    # sentence segmentation and declaration checks.
     analysis_result = await asyncio.to_thread(analyze_text, message.text)
 
     if not analysis_result.get("success"):
